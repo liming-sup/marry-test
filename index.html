@@ -170,28 +170,81 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const go = (html) => { $('#app').innerHTML = `<div class="screen">${html}</div>`; window.scrollTo(0, 0); };
 const toast = (t) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(() => (e.hidden = true), 1600); };
 
+// 링크 모드: 답은 주소의 # 뒤에만 담겨요(서버로 전송되지 않음). a=0/1 22글자
+const BASE = () => location.href.split('#')[0].split('?')[0];
+const enc = (arr) => arr.map((v) => (v ? 1 : 0)).join('');
+const dec = (str) => (typeof str === 'string' && new RegExp(`^[01]{${Q.length}}$`).test(str) ? [...str].map(Number) : null);
+const cleanName = (n, d) => (n || '').trim().slice(0, 8) || d;
+const inviteLink = () => `${BASE()}#i&${new URLSearchParams({ n: S.n1, a: enc(S.a1) })}`;
+const resultLink = () => `${BASE()}#r&${new URLSearchParams({ n1: S.n1, a1: enc(S.a1), n2: S.n2, a2: enc(S.a2) })}`;
+async function shareOrCopy(text, url) {
+  if (navigator.share) { try { await navigator.share({ title: '결혼 전 우리 궁합 VS 테스트', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('링크를 복사했어요 ✓ 카톡에 붙여 넣어 보내세요'); }
+  catch (e) { prompt('아래 링크를 복사해서 보내 주세요', url); }
+}
+
 function intro() {
+  history.replaceState(null, '', BASE());
   go(`<section class="intro">
     <span class="badge">결혼 전 필수 테스트 💍</span>
     <h1>연애할 땐 몰랐던 우리,<br /><em>결혼하면</em> 진짜 맞을까?</h1>
     <p class="sub">둘이 따로 고르는 ${Q.length}문항 VS 궁합 테스트</p>
     <div class="vs-hero"><span>통장 합치기</span><b>VS</b><span>각자 관리</span></div>
     <div class="how"><ol>
-      <li>먼저 한 사람이 ${Q.length}문항을 골라요. (약 2분)</li>
-      <li>폰을 짝꿍에게 넘기면, 짝꿍도 몰래 골라요 🙈</li>
+      <li>내가 먼저 ${Q.length}문항을 골라요. (약 2분)</li>
+      <li>짝꿍에게 링크를 보내면, 짝꿍도 몰래 골라요 🙈</li>
       <li>몇 % 맞는지, 어디서 갈리는지 바로 나와요!</li>
     </ol></div>
+    <div class="names"><label>내 닉네임<input id="n1" maxlength="8" placeholder="예: 예신" /></label></div>
+    <button class="btn primary" id="link">💌 링크로 짝꿍이랑 하기</button>
+    <button class="btn ghost" id="phone">📱 한 폰으로 같이 하기</button>
+    <p class="tiny">답은 따로 저장하지 않고, 보내는 링크 주소 안에만 담겨요. 링크를 받은 사람만 볼 수 있어요.</p>
+  </section>`);
+  $('#link').onclick = () => { S = { mode: 'link', n1: cleanName($('#n1').value, '나'), n2: '짝꿍', p: 1, i: 0, a1: [], a2: [] }; question(); };
+  $('#phone').onclick = () => phoneNames(cleanName($('#n1').value, ''));
+}
+
+function phoneNames(n1) {
+  go(`<section class="intro">
+    <span class="badge">📱 한 폰으로 같이 하기</span>
+    <h1 style="font-size:26px">한 사람씩 차례로 골라요</h1>
+    <p class="sub">첫 사람이 다 고르면 폰을 넘겨 주세요 🙈</p>
     <div class="names">
-      <label>먼저 할 사람<input id="n1" maxlength="8" placeholder="예: 예신" /></label>
+      <label>먼저 할 사람<input id="n1" maxlength="8" placeholder="예: 예신" value="${esc(n1)}" /></label>
       <label>두 번째 사람<input id="n2" maxlength="8" placeholder="예: 예랑" /></label>
     </div>
     <button class="btn primary" id="start">테스트 시작하기 →</button>
-    <p class="tiny">이름(닉네임)과 답은 이 화면에서만 쓰고 어디에도 저장·전송하지 않아요.</p>
+    <button class="btn ghost" id="home">← 처음으로</button>
   </section>`);
-  $('#start').onclick = () => {
-    S = { n1: $('#n1').value.trim() || '나', n2: $('#n2').value.trim() || '짝꿍', p: 1, i: 0, a1: [], a2: [] };
-    question();
-  };
+  $('#start').onclick = () => { S = { mode: 'phone', n1: cleanName($('#n1').value, '나'), n2: cleanName($('#n2').value, '짝꿍'), p: 1, i: 0, a1: [], a2: [] }; question(); };
+  $('#home').onclick = intro;
+}
+
+function sent() {
+  go(`<section class="handoff" style="padding-top:50px">
+    <p class="big">💌</p>
+    <h2>${esc(S.n1)} 완료!<br />이제 짝꿍에게 링크를 보내 주세요</h2>
+    <p>짝꿍이 다 고르면 결과가 바로 나와요.<br />짝꿍이 결과 링크를 보내 주면 나도 볼 수 있어요.</p>
+    <button class="btn primary" id="send">짝꿍에게 링크 보내기 💌</button>
+    <button class="btn ghost" id="redo">다시 고르기</button>
+    <p class="tiny">내 답은 짝꿍이 다 고른 뒤에 결과 화면에서 공개돼요 🤫</p>
+  </section>`);
+  $('#send').onclick = () => shareOrCopy(`${S.n1}님이 결혼 궁합 테스트를 보냈어요 💍 너도 해 봐! (내 답은 네가 다 하면 공개돼)`, inviteLink());
+  $('#redo').onclick = () => { S.i = 0; question(); };
+}
+
+function invited() {
+  go(`<section class="intro">
+    <span class="badge">💌 궁합 테스트 초대장</span>
+    <h1><em>${esc(S.n1)}</em>님이<br />궁합 테스트를 보냈어요!</h1>
+    <p class="sub">${esc(S.n1)}님은 이미 ${Q.length}문항을 다 골랐어요.<br />나도 고르면 우리 궁합이 바로 나와요 🙈</p>
+    <div class="vs-hero"><span>통장 합치기</span><b>VS</b><span>각자 관리</span></div>
+    <div class="names"><label>내 닉네임<input id="n2" maxlength="8" placeholder="예: 예랑" /></label></div>
+    <button class="btn primary" id="start">나도 시작하기 →</button>
+    <button class="btn ghost" id="own">초대 말고 처음부터 새로 하기</button>
+  </section>`);
+  $('#start').onclick = () => { S.n2 = cleanName($('#n2').value, '짝꿍'); S.p = 2; S.i = 0; S.a2 = []; question(); };
+  $('#own').onclick = intro;
 }
 
 function question() {
@@ -199,7 +252,7 @@ function question() {
   const name = S.p === 1 ? S.n1 : S.n2;
   const ans = (S.p === 1 ? S.a1 : S.a2)[S.i];
   go(`<div class="top"><span class="who ${S.p === 2 ? 'p2' : ''}">${esc(name)} 차례</span>
-      <button class="back" id="back">${S.i === 0 && S.p === 1 ? '처음으로' : '← 이전'}</button></div>
+      <button class="back" id="back">${S.i === 0 && (S.p === 1 || S.mode === 'invited') ? '처음으로' : '← 이전'}</button></div>
     <div class="bar ${S.p === 2 ? 'p2' : ''}"><i style="width:${(S.i / Q.length) * 100}%"></i></div>
     <span class="cat">${CATS[cat]}</span><span class="qnum">${S.i + 1} / ${Q.length}</span>
     <p class="q">${esc(q)}</p>
@@ -213,6 +266,7 @@ function question() {
   });
   $('#back').onclick = () => {
     if (S.i > 0) { S.i--; question(); }
+    else if (S.p === 2 && S.mode === 'invited') invited();
     else if (S.p === 2) { S.p = 1; S.i = Q.length - 1; question(); }
     else intro();
   };
@@ -220,7 +274,7 @@ function question() {
 
 function next() {
   if (S.i < Q.length - 1) { S.i++; return question(); }
-  if (S.p === 1) return handoff();
+  if (S.p === 1) return S.mode === 'link' ? sent() : handoff();
   result();
 }
 
@@ -261,22 +315,33 @@ function result() {
     <h3>결혼 전 꼭 나눠볼 대화 질문</h3>
     <p style="margin:0 0 6px;color:var(--ink2);font-size:14px">VS로는 다 못 담는 이야기예요. 카페에서 하나씩 꺼내 보세요 ☕</p>
     ${TALKS.map(([t, list]) => `<details class="talks"><summary>${t}</summary><ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}
-    <button class="btn primary" id="share" style="margin-top:22px">짝꿍·친구에게 테스트 공유하기 💌</button>
+    ${S.mode === 'invited' ? `<button class="btn primary" id="sendres" style="margin-top:22px">${esc(S.n1)}에게 결과 보내기 💌</button>` : ''}
+    <button class="btn ${S.mode === 'invited' ? 'ghost' : 'primary'}" id="share" style="margin-top:${S.mode === 'invited' ? '10px' : '22px'}">친구에게 테스트 공유하기 🔗</button>
     <button class="btn ghost" id="again">다시 하기</button>
     <div class="cta"><p>결혼 준비 꿀팁이 더 궁금하면? 🍯</p>
       <a class="btn primary" href="${INSTA}" target="_blank" rel="noopener noreferrer">리밍 인스타 보러가기 →</a>
       <small>Instagram @wedding_liming</small></div>
     <p class="note">재미로 보는 테스트예요. 결과보다 함께 나누는 대화가 더 중요해요 ♡</p>`);
   $('#again').onclick = intro;
-  $('#share').onclick = async () => {
-    const url = location.href.split('#')[0].split('?')[0];
-    const text = `우리 궁합 ${pct}% 나왔어! 💍 결혼 전 우리 궁합 VS 테스트 해볼래?`;
-    if (navigator.share) { try { await navigator.share({ title: '결혼 전 우리 궁합 VS 테스트', text, url }); } catch (e) {} return; }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('링크를 복사했어요 ✓'); } catch (e) { toast(url); }
-  };
+  if ($('#sendres')) $('#sendres').onclick = () => shareOrCopy(`우리 궁합 ${pct}% 나왔어! 💍 결과 확인해 봐`, resultLink());
+  $('#share').onclick = () => shareOrCopy(`우리 궁합 ${pct}% 나왔어! 💍 결혼 전 우리 궁합 VS 테스트 해 볼래?`, BASE());
 }
 
-intro();
+// 시작: 주소의 # 뒤를 읽어 초대·결과 화면으로
+(function boot() {
+  const h = location.hash.slice(1);
+  const kind = h.split('&')[0];
+  const sp = new URLSearchParams(h.slice(kind.length + 1));
+  if (kind === 'i' && dec(sp.get('a'))) {
+    S = { mode: 'invited', n1: cleanName(sp.get('n'), '짝꿍'), n2: '나', p: 2, i: 0, a1: dec(sp.get('a')), a2: [] };
+    return invited();
+  }
+  if (kind === 'r' && dec(sp.get('a1')) && dec(sp.get('a2'))) {
+    S = { mode: 'shared', n1: cleanName(sp.get('n1'), '나'), n2: cleanName(sp.get('n2'), '짝꿍'), p: 2, i: 0, a1: dec(sp.get('a1')), a2: dec(sp.get('a2')) };
+    return result();
+  }
+  intro();
+})();
 </script>
 </body>
 </html>
