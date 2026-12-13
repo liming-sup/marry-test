@@ -4,59 +4,50 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#fbe3e8" />
-<title>결혼 전 우리 궁합 VS 테스트 · 리밍</title>
-<meta name="description" content="연애할 땐 몰랐던 우리, 결혼하면 진짜 잘 맞을까? 카톡 링크로 둘이 따로 하는 22문항 VS 궁합 테스트 · @wedding_liming" />
-<meta property="og:title" content="결혼 전 우리 궁합 VS 테스트 💍" />
-<meta property="og:description" content="둘이 따로 고르고, 몇 % 맞는지 확인해 보세요 · @wedding_liming" />
+<title>결혼 전 나의 결혼 유형 테스트 · 리밍</title>
+<meta name="description" content="15문항 VS로 알아보는 나의 결혼 유형, 그리고 나와 제일 잘 맞는 유형·안 맞는 유형 · @wedding_liming" />
+<meta property="og:title" content="결혼 전 필수! 나의 결혼 유형 테스트 💍" />
+<meta property="og:description" content="나랑 제일 잘 맞는 유형은? 15문항 VS 테스트 · @wedding_liming" />
 <style>
 :root {
   --bg: #fff8ef; --card: #fff; --ink: #3f3236; --ink2: #7a6a6e; --ink3: #a3959a; --line: #f0dcd8;
   --pink: #f6b7c4; --rose: #d9667f; --rose-soft: #fbe3e8; --rose-ink: #c14f69;
-  --blue: #7f9fd9; --blue-soft: #e6edfb; --blue-ink: #4f6fb0;
+  --blue-soft: #e6edfb; --blue-ink: #4f6fb0;
   --shadow: 0 6px 20px rgba(217,102,127,.10); --shadow-lg: 0 10px 30px rgba(217,102,127,.18);
   --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
 body { line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
-button, input { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; }
 a { color: var(--rose-ink); }
 [hidden] { display: none !important; }
 .app { max-width: 480px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 18px 28px; min-height: 100svh; }
 .screen { animation: fade .25s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* 표지 */
 .intro { text-align: center; padding-top: 18px; }
 .badge { display: inline-block; background: #fff; color: var(--rose-ink); border: 1px solid var(--pink); border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800; }
-.intro h1 { font-size: 31px; line-height: 1.3; margin: 18px 0 10px; letter-spacing: -.02em; }
+.intro h1 { font-size: 30px; line-height: 1.3; margin: 18px 0 10px; letter-spacing: -.02em; }
 .intro h1 em { font-style: normal; color: var(--rose); }
 .intro .sub { color: var(--ink2); margin: 0 0 22px; }
-.vs-hero { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 24px; }
+.vs-hero { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 22px; }
 .vs-hero span { background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; font-weight: 700; font-size: 15px; }
 .vs-hero b { width: 40px; height: 40px; border-radius: 50%; background: var(--rose); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; flex: none; }
 .how { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px; text-align: left; margin: 0 0 18px; }
 .how ol { margin: 0; padding-left: 20px; } .how li { margin: 4px 0; }
-.names { display: flex; gap: 10px; margin: 0 0 16px; }
-.names label { flex: 1; text-align: left; font-size: 13px; color: var(--ink2); }
-.names input { width: 100%; margin-top: 4px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; background: #fff; outline: none; }
-.names input:focus { border-color: var(--rose); }
 .btn { display: block; width: 100%; border: 0; border-radius: 999px; padding: 16px; font-weight: 800; font-size: 17px; cursor: pointer; text-decoration: none; text-align: center; }
 .btn.primary { background: var(--rose); color: #fff; box-shadow: 0 6px 16px rgba(217,102,127,.3); }
 .btn.ghost { background: #fff; color: var(--rose-ink); border: 1.5px solid var(--pink); }
 .btn + .btn { margin-top: 10px; }
 .tiny { font-size: 12px; color: var(--ink3); margin: 12px 0 0; }
 
-/* 질문 */
 .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.who { font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-ink); }
-.who.p2 { background: var(--blue-soft); color: var(--blue-ink); }
+.step { font-weight: 800; font-size: 14px; color: var(--rose-ink); }
 .back { border: 0; background: none; color: var(--ink3); font-size: 14px; cursor: pointer; padding: 6px; }
 .bar { height: 8px; background: var(--rose-soft); border-radius: 99px; overflow: hidden; margin: 6px 0 22px; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), var(--rose)); border-radius: 99px; transition: width .3s; }
-.bar.p2 { background: var(--blue-soft); } .bar.p2 i { background: linear-gradient(90deg, #b9cbef, var(--blue)); }
 .cat { font-size: 13px; font-weight: 800; color: var(--rose); letter-spacing: .04em; }
-.qnum { color: var(--ink3); font-size: 13px; margin-left: 6px; }
 .q { font-size: 23px; font-weight: 800; line-height: 1.4; margin: 6px 0 20px; letter-spacing: -.01em; }
 .choice { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid transparent; border-radius: 22px; box-shadow: var(--shadow); padding: 20px; font-size: 18px; font-weight: 700; cursor: pointer; transition: transform .1s, border-color .15s; }
 .choice:active { transform: scale(.98); }
@@ -65,42 +56,39 @@ a { color: var(--rose-ink); }
 .vs { text-align: center; margin: 12px 0; }
 .vs b { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
 
-/* 넘기기 */
-.handoff { text-align: center; padding-top: 70px; }
-.handoff .big { font-size: 64px; margin: 0; }
-.handoff h2 { font-size: 24px; margin: 14px 0 8px; }
-.handoff p { color: var(--ink2); margin: 0 0 28px; }
-
-/* 결과 */
-.result-head { text-align: center; background: linear-gradient(180deg, var(--rose-soft), #fff); border-radius: 28px; box-shadow: var(--shadow-lg); padding: 26px 20px 22px; margin: 6px 0 20px; }
-.result-head .pair { color: var(--ink2); font-weight: 700; margin: 0; }
-.score { font-size: 64px; font-weight: 900; color: var(--rose); line-height: 1.1; margin: 8px 0 2px; letter-spacing: -.03em; }
-.score small { font-size: 26px; }
-.grade { font-size: 22px; font-weight: 900; margin: 4px 0 8px; }
-.result-head .desc { color: var(--ink2); margin: 0; font-size: 15px; }
+.result-head { text-align: center; background: linear-gradient(180deg, var(--rose-soft), #fff); border-radius: 28px; box-shadow: var(--shadow-lg); padding: 26px 20px 22px; margin: 6px 0 18px; }
+.result-head .lead { color: var(--ink2); font-weight: 700; margin: 0; }
+.emoji { font-size: 72px; line-height: 1.1; margin: 10px 0 4px; }
+.tname { font-size: 27px; font-weight: 900; margin: 0 0 6px; letter-spacing: -.02em; color: var(--rose-ink); }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 12px; }
+.tags span { background: #fff; color: var(--rose-ink); border: 1px solid var(--pink); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+.result-head .desc { color: var(--ink); margin: 0; font-size: 15px; text-align: left; }
 h3 { font-size: 18px; margin: 26px 0 10px; }
-.cats { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 14px 18px; }
-.crow { display: grid; grid-template-columns: 118px 1fr 44px; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; }
-.crow .t { font-weight: 700; } .crow .p { text-align: right; font-weight: 800; color: var(--rose-ink); }
-.crow .b { height: 10px; background: var(--rose-soft); border-radius: 99px; overflow: hidden; }
-.crow .b i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), var(--rose)); border-radius: 99px; }
-.diff { background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; margin: 10px 0; }
-.diff .dq { font-weight: 800; margin: 0 0 8px; }
-.diff .pick { display: flex; gap: 8px; font-size: 14px; margin: 3px 0; }
-.diff .pick b { flex: none; padding: 1px 8px; border-radius: 99px; font-size: 12px; background: var(--rose-soft); color: var(--rose-ink); }
-.diff .pick b.p2 { background: var(--blue-soft); color: var(--blue-ink); }
-.diff .talk { margin: 10px 0 0; padding: 10px 12px; background: var(--bg); border-radius: 12px; font-size: 14px; }
-.diff .talk::before { content: "💬 "; }
-.same { font-size: 14px; color: var(--ink2); background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow); }
-.same span { display: inline-block; background: var(--rose-soft); color: var(--rose-ink); border-radius: 99px; padding: 3px 10px; margin: 3px 2px; font-size: 13px; font-weight: 600; }
-details.talks { background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px; margin: 10px 0; }
-details.talks summary { cursor: pointer; font-weight: 800; padding: 12px 0; list-style: none; }
-details.talks summary::-webkit-details-marker { display: none; }
-details.talks summary::after { content: "＋"; float: right; color: var(--rose); }
-details.talks[open] summary::after { content: "－"; }
-details.talks ul { margin: 0 0 12px; padding: 0; list-style: none; }
-details.talks li { padding: 7px 0 7px 26px; position: relative; border-top: 1px dashed var(--line); font-size: 15px; }
-details.talks li::before { content: "♡"; position: absolute; left: 4px; color: var(--rose); font-weight: 800; }
+.card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px; margin: 10px 0; }
+.axis { margin: 10px 0; }
+.axis .lab { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.axis .lab .on { color: var(--rose-ink); }
+.axis .lab .off { color: var(--ink3); }
+.axis .b { height: 12px; background: var(--blue-soft); border-radius: 99px; overflow: hidden; }
+.axis .b i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), var(--rose)); border-radius: 99px; }
+ul.heart { list-style: none; padding: 0; margin: 0; }
+ul.heart li { position: relative; padding-left: 20px; margin: 5px 0; font-size: 15px; }
+ul.heart li::before { content: "♡"; position: absolute; left: 0; color: var(--rose); font-weight: 800; }
+.match { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 16px; margin: 10px 0; }
+.match .e { font-size: 44px; line-height: 1.1; flex: none; }
+.match .k { font-size: 13px; font-weight: 800; color: var(--rose); margin: 0; }
+.match .k.bad { color: var(--blue-ink); }
+.match .n { font-size: 18px; font-weight: 900; margin: 0 0 4px; }
+.match .why { font-size: 14px; color: var(--ink2); margin: 0; }
+.match.bad { background: var(--blue-soft); }
+details.types { background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px; margin: 10px 0; }
+details.types summary { cursor: pointer; font-weight: 800; padding: 12px 0; list-style: none; }
+details.types summary::-webkit-details-marker { display: none; }
+details.types summary::after { content: "＋"; float: right; color: var(--rose); }
+details.types[open] summary::after { content: "－"; }
+.tlist { margin: 0 0 12px; }
+.tlist div { padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink2); }
+.tlist b { font-size: 15px; color: var(--ink); }
 .cta { text-align: center; background: linear-gradient(135deg, var(--rose-soft), #fff); border-radius: 24px; padding: 24px 20px; box-shadow: var(--shadow-lg); margin: 26px 0 10px; }
 .cta p { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
 .cta small { display: block; margin-top: 10px; color: var(--ink3); }
@@ -124,196 +112,159 @@ footer .insta { font-weight: 700; text-decoration: none; }
 
 <script>
 const INSTA = 'https://www.instagram.com/wedding_liming/';
-// 질문: [주제, 질문, A, B, 갈렸을 때 나눠볼 대화]
-const CATS = { money: '💸 돈', life: '🏠 생활습관', alone: '📱 연락·개인 시간', fight: '🗣️ 싸움·화해', family: '👨‍👩‍👧 가족', future: '🌱 미래', taste: '🍻 취향' };
+// 세 가지 축. A를 고르면 앞 성향, B를 고르면 뒤 성향
+const AX = {
+  m: { title: '💸 돈', a: '계획형', b: '행복형' },
+  t: { title: '🫶 둘 사이 거리', a: '껌딱지형', b: '자유형' },
+  f: { title: '🗣️ 싸움 스타일', a: '직진형', b: '숙성형' },
+};
 const Q = [
-  ['money', '월급이 들어오면?', '통장 하나로 합쳐서 같이 관리', '각자 관리 + 생활비 통장만 같이', '생활비·저축·용돈을 한 달에 얼마씩, 누구 통장으로 모을지 정해 볼까요?'],
-  ['money', '돈 쓰는 스타일은?', '일단 모으고 본다, 통장이 든든해야', '지금 이 순간의 행복도 중요해', '1년에 꼭 모으고 싶은 금액과, 아깝지 않게 쓰고 싶은 곳을 하나씩 말해 보세요.'],
-  ['money', '50만 원 넘는 물건을 살 때', '무조건 먼저 상의', '내 용돈이면 알아서 사도 OK', '"상의 없이 사도 되는 금액"을 숫자로 정해 두면 싸울 일이 줄어요.'],
-  ['money', '양가 부모님 용돈은?', '매달 정해진 금액, 양가 똑같이', '명절·생신 등 특별한 날에만', '양가 용돈·경조사비를 얼마나, 어떤 날에 드릴지 미리 맞춰 보세요.'],
-  ['life', '집 청소는?', '눈에 보이면 바로바로', '주말에 한 번에 몰아서', '청소·빨래·설거지·분리수거, 누가 맡을지 표로 나눠 보세요.'],
-  ['life', '빨래 돌릴 때', '수건·속옷은 따로 분리', '어차피 빨래, 한 번에 같이', '서로 꼭 지켰으면 하는 위생 습관 하나씩 말해 보기!'],
-  ['life', '퇴근하고 집에 오면', '씻고 잠옷부터 갈아입기', '일단 소파에 누워서 쉬기', '퇴근 후 혼자 쉬는 시간이 필요한지, 얼마나 필요한지 얘기해 보세요.'],
-  ['life', '잠자는 시간은?', '같은 시간에 같이 눕기', '각자 리듬대로 자기', '아침형·올빼미형 생활 리듬을 어떻게 맞출지 정해 보세요.'],
-  ['alone', '평소 연락은?', '틈날 때마다 자주', '용건 있을 때만 간단히', '연락이 늦을 때 서운한 기준이 몇 시간인지 솔직하게 말해 보세요.'],
-  ['alone', '주말은?', '웬만하면 둘이 함께', '하루쯤은 각자 시간', '한 달에 각자 시간이 며칠쯤 있으면 좋을지 정해 보세요.'],
-  ['alone', '친구들끼리 여행 가는 건?', '1박 2일쯤은 OK, 다녀와!', '여행은 둘이 같이 가야지', '친구 모임·여행은 얼마나 자주, 어디까지 괜찮은지 선을 맞춰 보세요.'],
-  ['alone', '이성 친구와 단둘이 밥 먹기', '친구면 괜찮아', '단둘이는 조금 불편해', '이성 친구 관계에서 서로 불편한 선이 어디인지 이야기해 보세요.'],
-  ['fight', '다퉜을 때 나는', '지금 바로 얘기해서 풀자', '혼자 생각할 시간이 먼저 필요해', '"생각할 시간 갖기"는 몇 시간까지 괜찮은지 미리 약속해 두세요.'],
-  ['fight', '서운한 일이 생기면', '그때그때 바로 말한다', '알아주길 기다리다 쌓인다', '서운할 때 어떤 말투로 말해 주면 덜 상처받는지 알려 주세요.'],
-  ['fight', '싸운 다음 날', '잘잘못 따지고 사과받기', '그냥 맛있는 거 먹고 풀기', '싸운 뒤 화해하는 우리만의 방법을 하나 만들어 보세요.'],
-  ['family', '명절에는?', '양가를 번갈아 가며 방문', '각자 본가 or 둘이 여행', '첫 명절·제사·생신을 어떻게 보낼지 미리 정해 두면 마음이 편해요.'],
-  ['family', '본가 방문은?', '자주 (한 달에 2번 이상)', '행사 있을 때만', '양가에 가는 횟수와, 부모님과 갈등이 생기면 누가 중간에서 말할지 정해 보세요.'],
-  ['future', '아이 계획은?', '아이 낳고 북적북적', '둘이서 오붓하게', '아이 계획(시기·몇 명)과 육아휴직·육아 분담을 이야기해 보세요.'],
-  ['future', '집은?', '대출 받아서라도 빨리 내 집', '전월세로 여유 있게 살기', '5년 안에 어디에, 어떤 집에 살고 싶은지 각자 그려 보세요.'],
-  ['future', '앞으로의 인생은?', '목표를 향해 열심히 달리기', '지금의 소소한 행복이 최고', '10년 뒤 우리 모습을 각자 한 문장으로 말해 보세요.'],
-  ['taste', '술은?', '둘이 한잔하는 게 인생의 낙', '술은 거의 안 마셔', '술 마시는 횟수와, 늦게 들어올 때 연락 규칙을 정해 보세요.'],
-  ['taste', '우리 일상, SNS에?', '자주 올리고 자랑하기', '둘만 간직하기', '서로의 얼굴·일상을 SNS에 올려도 되는 범위를 정해 보세요.'],
+  ['m', '돈 쓰는 스타일은?', '일단 모으고 본다, 통장이 든든해야', '지금 이 순간의 행복도 중요해'],
+  ['t', '평소 연락은?', '틈날 때마다 자주', '용건 있을 때만 간단히'],
+  ['f', '다퉜을 때 나는', '지금 바로 얘기해서 풀자', '혼자 생각할 시간이 먼저 필요해'],
+  ['m', '50만 원 넘는 물건을 살 때', '무조건 먼저 상의하기', '내 용돈이면 알아서 사도 OK'],
+  ['t', '주말은?', '웬만하면 둘이 함께', '하루쯤은 각자 시간'],
+  ['f', '서운한 일이 생기면', '그때그때 바로 말한다', '알아주길 기다리다 나중에 말한다'],
+  ['m', '보너스가 들어오면?', '바로 적금·투자로 직행', '고생한 나에게 선물부터'],
+  ['t', '친구들끼리 1박 2일 여행', '여행은 둘이 같이 가야지', '재밌게 다녀와!'],
+  ['f', '싸운 날 밤에는', '무조건 풀고 자야 해', '일단 자고 내일 얘기하자'],
+  ['m', '신혼여행 예산은?', '가성비 꼼꼼히 따져서', '평생 한 번인데 플렉스!'],
+  ['t', '퇴근하고 집에 오면', '오늘 있었던 일 다 공유', '각자 쉬는 시간이 먼저'],
+  ['f', '상대 기분이 안 좋아 보이면', '"무슨 일 있어?" 바로 묻기', '말할 때까지 기다려 주기'],
+  ['m', '생활비 관리는?', '가계부로 매달 같이 정리', '대충 감으로 써도 괜찮아'],
+  ['t', '잠자는 시간은?', '같은 시간에 같이 눕기', '각자 리듬대로 자기'],
+  ['f', '화해하는 방법은?', '대화로 끝까지 풀기', '맛있는 거 먹고 자연스럽게'],
 ];
-const TALKS = [
-  ['💸 돈 이야기', ['지금 가진 저축·대출(부채)을 솔직하게 공유할 수 있나요?', '월급에서 생활비·저축·투자를 어떤 비율로 나눌까요?', '경제적으로 어려운 상황이 오면 어떻게 버틸까요?', '부모님 노후와 우리 노후, 어떻게 준비할까요?']],
-  ['🏠 함께 사는 생활', ['집안일은 어떻게 나눌까요?', '평일 식사는 챙겨 먹는 편인가요, 간단히 때우는 편인가요?', '절대 참기 힘든 생활 습관이 있다면?', '반려동물을 키우는 건 어떻게 생각해요?']],
-  ['📱 둘이지만 각자', ['혼자만의 공간이나 시간이 꼭 필요한가요?', '서로의 취미, 같이 할까요 따로 존중할까요?', '친구를 만날 때 함께 vs 따로?', '휴대폰·사생활은 어디까지 공유할까요?']],
-  ['🗣️ 잘 싸우는 법', ['내가 가장 서운함을 느끼는 순간은 언제인가요?', '다툼이 생겼을 때 어떻게 풀고 싶나요?', '서로 꼭 고쳤으면 하는 습관이 있나요?', '어떤 문제까지 서로 공유해야 할까요?']],
-  ['🌱 우리의 미래', ['연애가 아니라 결혼을 선택한 이유는?', '각자 어떤 남편·아내가 되고 싶나요?', '서로 알아야 할 건강 문제가 있나요?', '결혼 생활에서 가장 중요하다고 생각하는 건?']],
-];
-const GRADES = [
-  [90, '천생연분 커플 💍', '이 정도면 결혼식장 예약해도 되겠는데요? 다른 점도 웃으면서 맞춰 갈 수 있는 사이예요.'],
-  [75, '찰떡 커플 ♡', '대부분 잘 맞아요! 갈린 몇 가지만 미리 얘기해 두면 결혼 생활이 훨씬 편해져요.'],
-  [55, '맞춰 가는 커플 🤝', '다른 점이 꽤 있지만, 다른 건 틀린 게 아니에요. 아래 대화 주제부터 하나씩 나눠 보세요.'],
-  [0, '대화가 필요한 커플 💬', '생각이 많이 달라요! 그래서 이 테스트가 필요했던 거예요. 오늘 밤 아래 질문으로 이야기해 보세요.'],
-];
+// 유형 키 = 돈(P계획/H행복) + 거리(C껌딱지/F자유) + 싸움(D직진/S숙성)
+const T = {
+  PCD: { e: '📒', n: '알뜰 살림 반장', tags: ['#계획형', '#껌딱지형', '#직진형'],
+    d: '가계부도, 데이트 코스도 둘이 같이 짜야 마음이 놓이는 타입이에요. 서운한 건 바로 말하고 바로 푸는 깔끔한 스타일이라 문제를 오래 끌지 않아요.',
+    good: ['돈 문제로 불안할 일이 적어요', '대화가 많아서 오해가 쌓이지 않아요'], care: ['계획대로 안 되면 잔소리가 늘 수 있어요', '상대에게 혼자만의 시간도 조금 주세요'] },
+  PCS: { e: '🧸', n: '든든한 곰돌이', tags: ['#계획형', '#껌딱지형', '#숙성형'],
+    d: '조용히 미래를 준비하면서 늘 곁에 있어 주는 타입이에요. 다툴 땐 한 박자 쉬고 차분히 정리한 뒤에 이야기해요.',
+    good: ['안정감 최고! 함께 있으면 편안해요', '감정적으로 말하지 않아 상처를 덜 줘요'], care: ['서운한 걸 너무 오래 혼자 삭히지 마세요', '"괜찮아"만 하지 말고 진짜 마음을 말해 주세요'] },
+  PFD: { e: '🧭', n: '똑부러진 리더', tags: ['#계획형', '#자유형', '#직진형'],
+    d: '돈 관리는 철저하고, 각자의 시간도 소중히 여기는 독립적인 타입이에요. 문제가 생기면 바로 해결책을 찾아요.',
+    good: ['서로 성장하는 부부가 될 수 있어요', '결정이 빠르고 깔끔해요'], care: ['너무 효율만 따지면 상대가 서운할 수 있어요', '해결책보다 공감이 먼저 필요할 때도 있어요'] },
+  PFS: { e: '🌿', n: '느긋한 계획러', tags: ['#계획형', '#자유형', '#숙성형'],
+    d: '미래는 차근차근 준비하되, 서로 숨 쉴 틈을 주는 여유로운 타입이에요. 다툼도 조용히, 천천히 풀어 가요.',
+    good: ['서로를 존중하는 어른스러운 관계', '큰 싸움이 거의 없어요'], care: ['너무 각자 지내다 보면 대화가 줄 수 있어요', '일주일에 한 번은 둘만의 시간을 정해 두세요'] },
+  HCD: { e: '🎉', n: '사랑꾼 파티플래너', tags: ['#행복형', '#껌딱지형', '#직진형'],
+    d: '오늘의 행복이 제일 중요하고, 그 행복을 무조건 함께 나누고 싶은 타입이에요. 감정 표현도 솔직하고 화끈해요.',
+    good: ['기념일·이벤트 장인! 매일이 즐거워요', '애정 표현이 넘쳐서 사랑받는 느낌이 들어요'], care: ['카드값 확인은 꼭 같이 해요', '서운함을 말할 땐 말투를 한 번만 더 부드럽게'] },
+  HCS: { e: '🍯', n: '다정한 꿀단지', tags: ['#행복형', '#껌딱지형', '#숙성형'],
+    d: '맛있는 거 먹고, 좋은 데 가고, 그걸 늘 함께하고 싶은 다정한 타입이에요. 싸우면 말보다 분위기로 풀어요.',
+    good: ['함께 있으면 따뜻하고 즐거워요', '상대를 잘 챙기고 배려해요'], care: ['미뤄 둔 문제는 꼭 말로 정리하고 넘어가요', '저축 목표를 둘이 같이 정해 두면 든든해요'] },
+  HFD: { e: '🦄', n: '자유로운 직진러', tags: ['#행복형', '#자유형', '#직진형'],
+    d: '내 시간도, 내 행복도 소중한 솔직한 타입이에요. 하고 싶은 말은 바로 하고, 쿨하게 털어 버려요.',
+    good: ['숨김없이 솔직해서 믿음이 가요', '서로의 취미와 일을 존중해요'], care: ['큰돈은 꼭 상의하는 규칙을 만들어요', '상대가 외로움을 느끼지 않게 연락 한 번 더!'] },
+  HFS: { e: '☁️', n: '여유만만 구름', tags: ['#행복형', '#자유형', '#숙성형'],
+    d: '"어떻게든 되겠지~" 여유롭고 편안한 타입이에요. 간섭도 싫고, 싸움도 싫어서 웬만한 건 둥글게 넘어가요.',
+    good: ['같이 있으면 마음이 편해요', '상대에게 부담을 주지 않아요'], care: ['돈 계획은 미루지 말고 지금 같이 세워요', '중요한 문제는 피하지 말고 꺼내 주세요'] },
+};
+// 궁합 규칙: 돈·거리는 같을수록 편하고, 싸움 스타일은 반대가 서로 보완
+const best = (k) => k[0] + k[1] + (k[2] === 'D' ? 'S' : 'D');
+const worst = (k) => (k[0] === 'P' ? 'H' : 'P') + (k[1] === 'C' ? 'F' : 'C') + k[2];
+const BEST_WHY = '돈 쓰는 방식과 원하는 거리가 똑같아서 생활에서 부딪힐 일이 적어요. 싸울 땐 한 명은 바로 꺼내고, 한 명은 차분히 정리해 줘서 균형이 맞아요.';
+const WORST_WHY = '돈 쓰는 방식도, 원하는 거리도 정반대예요. 그래도 안 맞는 게 아니라 "맞춰야 할 게 많은" 사이예요! 돈 규칙과 연락·개인 시간 규칙부터 같이 정해 보세요.';
 
-let S = { n1: '나', n2: '짝꿍', p: 1, i: 0, a1: [], a2: [] };
+let S = { i: 0, a: [] };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const go = (html) => { $('#app').innerHTML = `<div class="screen">${html}</div>`; window.scrollTo(0, 0); };
-const toast = (t) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(() => (e.hidden = true), 1600); };
-
-// 링크 모드: 답은 링크 주소(?t=i&n=&a=)에만 담겨요. 따로 저장하지 않음. a=0/1 22글자
+const toast = (t) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(() => (e.hidden = true), 1800); };
 const BASE = () => location.href.split('#')[0].split('?')[0];
-const enc = (arr) => arr.map((v) => (v ? 1 : 0)).join('');
-const dec = (str) => (typeof str === 'string' && new RegExp(`^[01]{${Q.length}}$`).test(str) ? [...str].map(Number) : null);
-const cleanName = (n, d) => (n || '').trim().slice(0, 8) || d;
-const inviteLink = () => `${BASE()}?${new URLSearchParams({ t: 'i', n: S.n1, a: enc(S.a1) })}`;
-const resultLink = () => `${BASE()}?${new URLSearchParams({ t: 'r', n1: S.n1, a1: enc(S.a1), n2: S.n2, a2: enc(S.a2) })}`;
-async function shareOrCopy(text, url) {
-  if (navigator.share) { try { await navigator.share({ text: `${text}\n${url}` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('링크를 복사했어요 ✓ 카톡에 붙여 넣어 보내세요'); }
-  catch (e) { prompt('아래 링크를 복사해서 보내 주세요', url); }
-}
 
 function intro() {
-  history.replaceState(null, '', BASE());
   go(`<section class="intro">
     <span class="badge">결혼 전 필수 테스트 💍</span>
-    <h1>연애할 땐 몰랐던 우리,<br /><em>결혼하면</em> 진짜 맞을까?</h1>
-    <p class="sub">카톡 링크로 둘이 따로 하는 ${Q.length}문항 VS 궁합 테스트</p>
+    <h1>나는 어떤 <em>결혼 유형</em>일까?<br />나랑 찰떡인 유형은?</h1>
+    <p class="sub">${Q.length}문항 VS로 알아보는 나의 결혼 유형</p>
     <div class="vs-hero"><span>통장 합치기</span><b>VS</b><span>각자 관리</span></div>
     <div class="how"><ol>
-      <li>내가 먼저 ${Q.length}문항을 골라요. (약 2분)</li>
-      <li>카톡으로 링크를 보내면 짝꿍도 따로 골라요 🙈 떨어져 있어도 OK!</li>
-      <li>몇 % 맞는지, 어디서 갈리는지 바로 나와요!</li>
+      <li>${Q.length}문항 중 더 끌리는 쪽을 골라요. (약 1분)</li>
+      <li>8가지 결혼 유형 중 내 유형이 나와요.</li>
+      <li>나와 <b>제일 잘 맞는 유형</b>, <b>잘 안 맞는 유형</b>까지!</li>
     </ol></div>
-    <div class="names"><label>내 닉네임<input id="n1" maxlength="8" placeholder="예: 예신" /></label></div>
-    <button class="btn primary" id="link">테스트 시작하기 →</button>
-    <p class="tiny">답은 따로 저장하지 않고, 보내는 링크 주소 안에만 담겨요. 링크를 받은 사람만 볼 수 있어요.</p>
+    <button class="btn primary" id="start">테스트 시작하기 →</button>
+    <p class="tiny">답은 이 화면에서만 계산하고 어디에도 저장·전송하지 않아요.</p>
   </section>`);
-  $('#link').onclick = () => { S = { mode: 'link', n1: cleanName($('#n1').value, '나'), n2: '짝꿍', p: 1, i: 0, a1: [], a2: [] }; question(); };
-}
-
-function sent() {
-  go(`<section class="handoff" style="padding-top:50px">
-    <p class="big">💌</p>
-    <h2>${esc(S.n1)} 완료!<br />이제 짝꿍에게 링크를 보내 주세요</h2>
-    <p>짝꿍이 다 고르면 결과가 바로 나와요.<br />짝꿍이 결과 링크를 보내 주면 나도 볼 수 있어요.</p>
-    <button class="btn primary" id="send">짝꿍에게 링크 보내기 💌</button>
-    <button class="btn ghost" id="redo">다시 고르기</button>
-    <p class="tiny">내 답은 짝꿍이 다 고른 뒤에 결과 화면에서 공개돼요 🤫</p>
-  </section>`);
-  $('#send').onclick = () => shareOrCopy(`${S.n1}님이 결혼 궁합 테스트를 보냈어요 💍 너도 해 봐! (내 답은 네가 다 하면 공개돼)`, inviteLink());
-  $('#redo').onclick = () => { S.i = 0; question(); };
-}
-
-function invited() {
-  go(`<section class="intro">
-    <span class="badge">💌 궁합 테스트 초대장</span>
-    <h1><em>${esc(S.n1)}</em>님이<br />궁합 테스트를 보냈어요!</h1>
-    <p class="sub">${esc(S.n1)}님은 이미 ${Q.length}문항을 다 골랐어요.<br />나도 고르면 우리 궁합이 바로 나와요 🙈</p>
-    <div class="vs-hero"><span>통장 합치기</span><b>VS</b><span>각자 관리</span></div>
-    <div class="names"><label>내 닉네임<input id="n2" maxlength="8" placeholder="예: 예랑" /></label></div>
-    <button class="btn primary" id="start">나도 시작하기 →</button>
-    <button class="btn ghost" id="own">초대 말고 처음부터 새로 하기</button>
-  </section>`);
-  $('#start').onclick = () => { S.n2 = cleanName($('#n2').value, '짝꿍'); S.p = 2; S.i = 0; S.a2 = []; question(); };
-  $('#own').onclick = intro;
+  $('#start').onclick = () => { S = { i: 0, a: [] }; question(); };
 }
 
 function question() {
-  const [cat, q, a, b] = Q[S.i];
-  const name = S.p === 1 ? S.n1 : S.n2;
-  const ans = (S.p === 1 ? S.a1 : S.a2)[S.i];
-  go(`<div class="top"><span class="who ${S.p === 2 ? 'p2' : ''}">${esc(name)} 차례</span>
-      <button class="back" id="back">${S.i === 0 && (S.p === 1 || S.mode === 'invited') ? '처음으로' : '← 이전'}</button></div>
-    <div class="bar ${S.p === 2 ? 'p2' : ''}"><i style="width:${(S.i / Q.length) * 100}%"></i></div>
-    <span class="cat">${CATS[cat]}</span><span class="qnum">${S.i + 1} / ${Q.length}</span>
+  const [ax, q, a, b] = Q[S.i];
+  const ans = S.a[S.i];
+  go(`<div class="top"><span class="step">${S.i + 1} / ${Q.length}</span>
+      <button class="back" id="back">${S.i === 0 ? '처음으로' : '← 이전'}</button></div>
+    <div class="bar"><i style="width:${(S.i / Q.length) * 100}%"></i></div>
+    <span class="cat">${AX[ax].title}</span>
     <p class="q">${esc(q)}</p>
     <button class="choice ${ans === 0 ? 'sel' : ''}" data-v="0"><small>A</small>${esc(a)}</button>
     <div class="vs"><b>VS</b></div>
     <button class="choice ${ans === 1 ? 'sel' : ''}" data-v="1"><small>B</small>${esc(b)}</button>`);
   document.querySelectorAll('.choice').forEach((el) => el.onclick = () => {
     el.classList.add('sel');
-    (S.p === 1 ? S.a1 : S.a2)[S.i] = Number(el.dataset.v);
-    setTimeout(next, 180);
+    S.a[S.i] = Number(el.dataset.v);
+    setTimeout(() => { if (S.i < Q.length - 1) { S.i++; question(); } else result(); }, 180);
   });
-  $('#back').onclick = () => {
-    if (S.i > 0) { S.i--; question(); }
-    else if (S.p === 2 && S.mode === 'invited') invited();
-    else intro();
-  };
+  $('#back').onclick = () => { if (S.i > 0) { S.i--; question(); } else intro(); };
 }
 
-function next() {
-  if (S.i < Q.length - 1) { S.i++; return question(); }
-  if (S.p === 1) return sent();
-  result();
+function typeCard(k, bad) {
+  const t = T[k];
+  return `<div class="match ${bad ? 'bad' : ''}"><span class="e">${t.e}</span><div>
+    <p class="k ${bad ? 'bad' : ''}">${bad ? '💥 잘 안 맞는 유형' : '💕 제일 잘 맞는 유형'}</p>
+    <p class="n">${t.n}</p><p class="why">${bad ? WORST_WHY : BEST_WHY}</p></div></div>`;
 }
 
 function result() {
-  const same = Q.map((_, i) => S.a1[i] === S.a2[i]);
-  const pct = Math.round((same.filter(Boolean).length / Q.length) * 100);
-  const [, grade, desc] = GRADES.find((g) => pct >= g[0]);
-  const catRows = Object.keys(CATS).map((c) => {
-    const idx = Q.map((q, i) => (q[0] === c ? i : -1)).filter((i) => i >= 0);
-    const p = Math.round((idx.filter((i) => same[i]).length / idx.length) * 100);
-    return `<div class="crow"><span class="t">${CATS[c]}</span><span class="b"><i style="width:${p}%"></i></span><span class="p">${p}%</span></div>`;
+  const share = {};
+  for (const ax of Object.keys(AX)) {
+    const idx = Q.map((q, i) => (q[0] === ax ? i : -1)).filter((i) => i >= 0);
+    share[ax] = idx.filter((i) => S.a[i] === 0).length / idx.length;
+  }
+  const key = (share.m > 0.5 ? 'P' : 'H') + (share.t > 0.5 ? 'C' : 'F') + (share.f > 0.5 ? 'D' : 'S');
+  const t = T[key];
+  const axisRows = Object.entries(AX).map(([ax, v]) => {
+    const p = Math.round(share[ax] * 100);
+    const aOn = p > 50;
+    return `<div class="axis"><div class="lab"><span class="${aOn ? 'on' : 'off'}">${v.a} ${p}%</span><span style="color:var(--ink3)">${v.title}</span><span class="${aOn ? 'off' : 'on'}">${100 - p}% ${v.b}</span></div>
+      <div class="b"><i style="width:${p}%"></i></div></div>`;
   }).join('');
-  const diffs = Q.map((q, i) => same[i] ? '' : `<div class="diff"><p class="dq">${esc(q[1])}</p>
-      <div class="pick"><b>${esc(S.n1)}</b>${esc(q[2 + S.a1[i]])}</div>
-      <div class="pick"><b class="p2">${esc(S.n2)}</b>${esc(q[2 + S.a2[i]])}</div>
-      <p class="talk">${esc(q[4])}</p></div>`).join('');
-  const sames = Q.map((q, i) => same[i] ? `<span>${esc(q[2 + S.a1[i]])}</span>` : '').join('');
   go(`<div class="result-head">
-      <p class="pair">${esc(S.n1)} ♡ ${esc(S.n2)}</p>
-      <p class="score">${pct}<small>%</small></p>
-      <p class="grade">${grade}</p>
-      <p class="desc">${desc}</p>
+      <p class="lead">나의 결혼 유형은</p>
+      <p class="emoji">${t.e}</p>
+      <p class="tname">${t.n}</p>
+      <div class="tags">${t.tags.map((x) => `<span>${x}</span>`).join('')}</div>
+      <p class="desc">${t.d}</p>
     </div>
-    <h3>주제별 궁합</h3>
-    <div class="cats">${catRows}</div>
-    ${diffs ? `<h3>우리가 갈린 ${Q.length - same.filter(Boolean).length}가지 — 꼭 얘기해 보세요</h3>${diffs}` : '<h3>갈린 문항이 하나도 없어요! 🎉</h3>'}
-    ${sames ? `<h3>우리가 똑같이 고른 것</h3><div class="same">${sames}</div>` : ''}
-    <h3>결혼 전 꼭 나눠볼 대화 질문</h3>
-    <p style="margin:0 0 6px;color:var(--ink2);font-size:14px">VS로는 다 못 담는 이야기예요. 카페에서 하나씩 꺼내 보세요 ☕</p>
-    ${TALKS.map(([t, list]) => `<details class="talks"><summary>${t}</summary><ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}
-    ${S.mode === 'invited' ? `<button class="btn primary" id="sendres" style="margin-top:22px">${esc(S.n1)}에게 결과 보내기 💌</button>` : ''}
-    <button class="btn ${S.mode === 'invited' ? 'ghost' : 'primary'}" id="share" style="margin-top:${S.mode === 'invited' ? '10px' : '22px'}">친구에게 테스트 공유하기 🔗</button>
+    <div class="card">${axisRows}</div>
+    <h3>결혼하면 이런 점이 좋아요 👍</h3>
+    <div class="card"><ul class="heart">${t.good.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    <h3>이것만 조심해요 ⚠️</h3>
+    <div class="card"><ul class="heart">${t.care.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    <h3>나와의 궁합</h3>
+    ${typeCard(best(key), false)}
+    ${typeCard(worst(key), true)}
+    <details class="types"><summary>8가지 유형 모두 보기</summary><div class="tlist">
+      ${Object.entries(T).map(([k, x]) => `<div><b>${x.e} ${x.n}</b>${k === key ? ' <span style="color:var(--rose);font-weight:800">← 나</span>' : ''}<br />${x.tags.join(' ')}</div>`).join('')}
+    </div></details>
+    <button class="btn primary" id="share" style="margin-top:22px">짝꿍도 해 보라고 보내기 💌</button>
     <button class="btn ghost" id="again">다시 하기</button>
     <div class="cta"><p>결혼 준비 꿀팁이 더 궁금하면? 🍯</p>
       <a class="btn primary" href="${INSTA}" target="_blank" rel="noopener noreferrer">리밍 인스타 보러가기 →</a>
       <small>Instagram @wedding_liming</small></div>
-    <p class="note">재미로 보는 테스트예요. 결과보다 함께 나누는 대화가 더 중요해요 ♡</p>`);
+    <p class="note">재미로 보는 테스트예요. 유형보다 둘이 나누는 대화가 더 중요해요 ♡</p>`);
   $('#again').onclick = intro;
-  if ($('#sendres')) $('#sendres').onclick = () => shareOrCopy(`우리 궁합 ${pct}% 나왔어! 💍 결과 확인해 봐`, resultLink());
-  $('#share').onclick = () => shareOrCopy(`우리 궁합 ${pct}% 나왔어! 💍 결혼 전 우리 궁합 VS 테스트 해 볼래?`, BASE());
+  $('#share').onclick = async () => {
+    const text = `나는 "${t.e} ${t.n}" 유형이래! 너는 무슨 유형이야? 💍 결혼 전 필수 테스트 해 봐\n${BASE()}`;
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); toast('링크를 복사했어요 ✓ 카톡에 붙여 넣어 보내세요'); } catch (e) { prompt('아래 내용을 복사해서 보내 주세요', text); }
+  };
 }
 
-// 시작: 주소의 ? 뒤를 읽어 초대·결과 화면으로
-(function boot() {
-  // 새 링크는 ?t=i|r&..., 예전에 보낸 #i&... 링크도 읽음
-  let sp = new URLSearchParams(location.search);
-  let kind = sp.get('t');
-  if (!kind && location.hash.length > 1) { const h = location.hash.slice(1); kind = h.split('&')[0]; sp = new URLSearchParams(h.slice(kind.length + 1)); }
-  if (kind === 'i' && dec(sp.get('a'))) {
-    S = { mode: 'invited', n1: cleanName(sp.get('n'), '짝꿍'), n2: '나', p: 2, i: 0, a1: dec(sp.get('a')), a2: [] };
-    return invited();
-  }
-  if (kind === 'r' && dec(sp.get('a1')) && dec(sp.get('a2'))) {
-    S = { mode: 'shared', n1: cleanName(sp.get('n1'), '나'), n2: cleanName(sp.get('n2'), '짝꿍'), p: 2, i: 0, a1: dec(sp.get('a1')), a2: dec(sp.get('a2')) };
-    return result();
-  }
-  intro();
-})();
+intro();
 </script>
 </body>
 </html>
