@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#fbe3e8" />
 <title>결혼 전 우리 궁합 VS 테스트 · 리밍</title>
-<meta name="description" content="연애할 땐 몰랐던 우리, 결혼하면 진짜 잘 맞을까? 둘이 따로 고르는 22문항 VS 궁합 테스트 · @wedding_liming" />
+<meta name="description" content="연애할 땐 몰랐던 우리, 결혼하면 진짜 잘 맞을까? 카톡 링크로 둘이 따로 하는 22문항 VS 궁합 테스트 · @wedding_liming" />
 <meta property="og:title" content="결혼 전 우리 궁합 VS 테스트 💍" />
 <meta property="og:description" content="둘이 따로 고르고, 몇 % 맞는지 확인해 보세요 · @wedding_liming" />
 <style>
@@ -188,36 +188,18 @@ function intro() {
   go(`<section class="intro">
     <span class="badge">결혼 전 필수 테스트 💍</span>
     <h1>연애할 땐 몰랐던 우리,<br /><em>결혼하면</em> 진짜 맞을까?</h1>
-    <p class="sub">둘이 따로 고르는 ${Q.length}문항 VS 궁합 테스트</p>
+    <p class="sub">카톡 링크로 둘이 따로 하는 ${Q.length}문항 VS 궁합 테스트</p>
     <div class="vs-hero"><span>통장 합치기</span><b>VS</b><span>각자 관리</span></div>
     <div class="how"><ol>
       <li>내가 먼저 ${Q.length}문항을 골라요. (약 2분)</li>
-      <li>짝꿍에게 링크를 보내면, 짝꿍도 몰래 골라요 🙈</li>
+      <li>카톡으로 링크를 보내면 짝꿍도 따로 골라요 🙈 떨어져 있어도 OK!</li>
       <li>몇 % 맞는지, 어디서 갈리는지 바로 나와요!</li>
     </ol></div>
     <div class="names"><label>내 닉네임<input id="n1" maxlength="8" placeholder="예: 예신" /></label></div>
-    <button class="btn primary" id="link">💌 링크로 짝꿍이랑 하기</button>
-    <button class="btn ghost" id="phone">📱 한 폰으로 같이 하기</button>
+    <button class="btn primary" id="link">테스트 시작하기 →</button>
     <p class="tiny">답은 따로 저장하지 않고, 보내는 링크 주소 안에만 담겨요. 링크를 받은 사람만 볼 수 있어요.</p>
   </section>`);
   $('#link').onclick = () => { S = { mode: 'link', n1: cleanName($('#n1').value, '나'), n2: '짝꿍', p: 1, i: 0, a1: [], a2: [] }; question(); };
-  $('#phone').onclick = () => phoneNames(cleanName($('#n1').value, ''));
-}
-
-function phoneNames(n1) {
-  go(`<section class="intro">
-    <span class="badge">📱 한 폰으로 같이 하기</span>
-    <h1 style="font-size:26px">한 사람씩 차례로 골라요</h1>
-    <p class="sub">첫 사람이 다 고르면 폰을 넘겨 주세요 🙈</p>
-    <div class="names">
-      <label>먼저 할 사람<input id="n1" maxlength="8" placeholder="예: 예신" value="${esc(n1)}" /></label>
-      <label>두 번째 사람<input id="n2" maxlength="8" placeholder="예: 예랑" /></label>
-    </div>
-    <button class="btn primary" id="start">테스트 시작하기 →</button>
-    <button class="btn ghost" id="home">← 처음으로</button>
-  </section>`);
-  $('#start').onclick = () => { S = { mode: 'phone', n1: cleanName($('#n1').value, '나'), n2: cleanName($('#n2').value, '짝꿍'), p: 1, i: 0, a1: [], a2: [] }; question(); };
-  $('#home').onclick = intro;
 }
 
 function sent() {
@@ -267,25 +249,14 @@ function question() {
   $('#back').onclick = () => {
     if (S.i > 0) { S.i--; question(); }
     else if (S.p === 2 && S.mode === 'invited') invited();
-    else if (S.p === 2) { S.p = 1; S.i = Q.length - 1; question(); }
     else intro();
   };
 }
 
 function next() {
   if (S.i < Q.length - 1) { S.i++; return question(); }
-  if (S.p === 1) return S.mode === 'link' ? sent() : handoff();
+  if (S.p === 1) return sent();
   result();
-}
-
-function handoff() {
-  go(`<section class="handoff">
-    <p class="big">🙈</p>
-    <h2>${esc(S.n1)} 끝! 이제 폰을<br />${esc(S.n2)}에게 넘겨주세요</h2>
-    <p>${esc(S.n1)}의 답은 결과 화면에서 공개돼요.<br />미리 보면 반칙이에요 🤫</p>
-    <button class="btn primary" id="go2">${esc(S.n2)} 시작하기 →</button>
-  </section>`);
-  $('#go2').onclick = () => { S.p = 2; S.i = 0; question(); };
 }
 
 function result() {
